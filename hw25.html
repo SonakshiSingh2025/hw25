@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <style>
+            body {
+        
+                font-family: Arial, sans-serif;
+        
+                background: #f2f4f8;
+        
+                display: flex;
+        
+                justify-content: center;
+        
+                align-items: center;
+        
+                height: 100vh;
+        
+            }
+        
+            .box {
+        
+                background: white;
+        
+                padding: 25px;
+        
+                width: 300px;
+        
+                border-radius: 10px;
+        
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        
+            }
+        
+            h2 {
+        
+                text-align: center;
+        
+                margin-bottom: 15px;
+        
+            }
+        
+            input {
+        
+                width: 100%;
+        
+                padding: 8px;
+        
+                margin: 8px 0;
+        
+                border-radius: 5px;
+        
+                border: 1px solid #aaa;
+        
+            }
+        
+            button {
+        
+                width: 100%;
+        
+                padding: 10px;
+        
+                background: #4CAF50;
+        
+                color: white;
+        
+                border: none;
+        
+                border-radius: 5px;
+        
+                cursor: pointer;
+        
+            }
+        
+            button:hover {
+        
+                background: #45a049;
+        
+            }
+        
+            #message {
+        
+                margin-top: 10px;
+        
+                text-align: center;
+        
+                font-weight: bold;
+        
+            }
+        </style>
+    </head>
+    <body>
+    
+    <div class="box">
+        <h2>Login form</h2>
+<form onsubmit="validate(event)">
+
+    <input type="email" id="email" placeholder="Enter email">
+    <input type="password" id="password" placeholder="Enter password">
+    <input type="number" id="age" placeholder="Enter Age">
+    <button type="submit">Login</button>
+    <div id="message"></div>
+</form>
+    </div>
+        <script>
+            function validate(e){
+                e.preventDefault();
+
+                const email=document.getElementById("email").value;
+                const pass=document.getElementById("password").value;
+                const age=document.getElementById("age").value;
+                const msgBox=document.getElementById("message");
+                
+
+                let message='';
+
+                if (email===''){
+                    message="Enter an email.";
+                    msgBox.style.color='red';
+                }
+
+                else if (pass === '') {
+                    message = "Enter a password.";
+                    msgBox.style.color = 'red';
+                }
+
+                else if (age === '') {
+                    message = "Enter your age.";
+                    msgBox.style.color = 'red';
+                }
+                else {
+                    message="Login successful!";
+                    msgBox.style.color='green';
+                }
+
+                msgBox.innerHTML=message;
+            }
+        </script>
+    </body>
+</html>
